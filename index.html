@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pastelab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="merek"><span class="logo">🌷</span><div><b>Pastelab</b><small>Laboratorium Pengolahan Citra</small></div></div>
+  <div><label class="tombol">📂 Pilih gambar<input type="file" id="fa" accept="image/*"></label> <button id="reset">🔄 Reset</button> <button id="save" disabled>💾 Simpan</button></div></header>
+<nav id="menu"><div id="tab"></div></nav>
+<main>
+  <figure><figcaption>Sebelum</figcaption><div class="kanvas"><canvas id="in"></canvas></div><figcaption>Histogram sebelum</figcaption><canvas id="h1" width="256" height="120"></canvas><div class="sumbu"><span>0</span><span>255</span></div><div class="stat" id="s1"></div></figure>
+  <figure><figcaption>Sesudah</figcaption><div class="kanvas"><canvas id="out"></canvas></div><figcaption>Histogram sesudah</figcaption><canvas id="h2" width="256" height="120"></canvas><div class="sumbu"><span>0</span><span>255</span></div><div class="stat" id="s2"></div></figure>
+</main>
+<aside>
+  <h2 id="judul"></h2><div id="pilihan"></div><p id="teori"></p>
+  <div id="boxB"><label class="tombol">🖼️ Pilih gambar B<input type="file" id="fb" accept="image/*"></label><canvas id="pb" aria-label="Pratinjau citra B"></canvas></div>
+  <div id="par"></div>
+  <select id="op" hidden></select><select id="hm" hidden><option>Grayscale</option><option>RGB</option><option>Normalisasi</option></select>
+</aside>
+<footer><span id="info" role="status">Pilih gambar untuk mulai.</span> <small id="hn"></small></footer>
+<script src="js/dasar.js"></script>
+<script src="js/warna.js"></script>
+<script src="js/ambang.js"></script>
+<script src="js/histogram.js"></script>
+<script src="js/geometri.js"></script>
+<script src="js/filter.js"></script>
+<script src="js/kompresi.js"></script>
+<script src="js/app.js"></script>
+<script src="js/menu.js"></script>
+</body>
+</html>
