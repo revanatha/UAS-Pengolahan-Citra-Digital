@@ -29,7 +29,7 @@ function compress(){
     else kode[s.v] = k || '0';
   })(simpul[0], '');
   const bits = frek.reduce((t,n,v) => t + (n ? n*kode[v].length : 0), 0);
-  const rle = pasangan.length, huf = padat.length;
+  const rle = pasangan.length, huf = Math.ceil(bits/8);
   const ukuran = n => `${n} byte (${(n/1024).toFixed(2)} KB)`;
   const hasil = rle === huf ? 'RLE dan Huffman sama besar' : `${huf < rle ? 'Huffman' : 'RLE'} lebih kecil`;
   $('info').textContent = `Asli ${ukuran(N)} | RLE ${ukuran(rle)}, rasio ${(N/rle).toFixed(2)} | Huffman ${ukuran(huf)}, tanpa tabel kode, rasio ${(N/huf).toFixed(2)} | Kesimpulan: ${hasil}. Rasio di bawah 1 berarti ukuran membesar.`;
