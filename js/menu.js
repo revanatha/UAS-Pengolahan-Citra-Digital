@@ -6,8 +6,9 @@ const teori = ['Gray = 0,299R + 0,587G + 0,114B','Piksel 255 jika gray ≥ T, se
 'Setiap piksel digeser sejauh (x, y)','Rotasi terhadap titik pusat, inverse mapping','Ukuran dikali faktor, nearest neighbor','Cermin kiri-kanan','Cermin atas-bawah',
 'Low-pass: bobot Gaussian menghaluskan citra dan meredam noise','High-pass: kernel [0 −k 0; −k 1+4k −k; 0 −k 0] menajamkan tepi','Keduanya lossless pada citra grayscale. RLE menyimpan pasangan nilai dan jumlah pengulangan. Huffman memberi kode lebih pendek untuk nilai yang lebih sering muncul.'];
 
-// Operasi tambahan untuk analisis histogram: citra ditampilkan apa adanya
-const salin = ops.push(['Analisis Histogram', () => map((r,g,b) => [r,g,b])]) - 1;
+// Operasi tambahan untuk analisis histogram
+// Grayscale dan Normalisasi menampilkan citra keabuan; RGB dan tampilan awal tetap berwarna
+const salin = ops.push(['Analisis Histogram', () => judul.startsWith('Histogram ') && $('hm').value !== 'RGB' ? mono(v => v) : map((r,g,b) => [r,g,b])]) - 1;
 $('op').add(new Option('Analisis Histogram', salin));
 teori[salin] = 'Grafik jumlah piksel pada tiap tingkat intensitas 0–255';
 
@@ -28,11 +29,17 @@ const menu = [
   ['Kompresi', 25]
 ];
 let aktif, judul;
+const ket = {
+  'Histogram Grayscale': 'Sebaran intensitas keabuan 0–255.',
+  'Histogram RGB': 'Sebaran intensitas kanal merah, hijau, dan biru. Gambar tidak diubah.',
+  'Histogram Normalisasi': 'p(k) = n(k)/N, jumlah seluruh p(k) = 1.'
+};
+
 function tandai(){
   tombol.forEach(t => t.classList.toggle('aktif', t === aktif));
   const i = +$('op').value;
   $('judul').textContent = judul || ops[i][0];
-  $('teori').textContent = teori[i];
+  $('teori').textContent = ket[judul] || teori[i];
   $('boxB').hidden = !ops[i][3];
 }
 function buat(teks, klik){
