@@ -29,35 +29,10 @@ function compress(){
     else kode[s.v] = k || '0';
   })(simpul[0], '');
   const bits = frek.reduce((t,n,v) => t + (n ? n*kode[v].length : 0), 0);
-  const padat = new Uint8Array(Math.ceil(bits/8));
-  let p = 0;
-  for(const v of px) for(const b of kode[v]){
-    if(b==='1') padat[p>>3] |= 128>>(p&7);
-    p++;
-  }
-
   const rle = pasangan.length, huf = padat.length;
   const ukuran = n => `${n} byte (${(n/1024).toFixed(2)} KB)`;
   const hasil = rle === huf ? 'RLE dan Huffman sama besar' : `${huf < rle ? 'Huffman' : 'RLE'} lebih kecil`;
   $('info').textContent = `Asli ${ukuran(N)} | RLE ${ukuran(rle)}, rasio ${(N/rle).toFixed(2)} | Huffman ${ukuran(huf)}, tanpa tabel kode, rasio ${(N/huf).toFixed(2)} | Kesimpulan: ${hasil}. Rasio di bawah 1 berarti ukuran membesar.`;
 
-  // Tombol unduh. File diawali lebar dan tinggi; Huffman juga menyimpan tabel frekuensi
-  const dimensi = new Uint16Array([o.width, o.height]);
-  const tombolUnduh = (label, nama, isi) => {
-    const file = new Blob(isi);
-    const t = document.createElement('button');
-    t.textContent = `⬇️ ${label} (${(file.size/1024).toFixed(2)} KB)`;
-    t.style.cssText = 'width:100%;margin-bottom:8px';
-    t.onclick = () => {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(file); a.download = nama; a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    };
-    return t;
-  };
-  $('par').replaceChildren(
-    tombolUnduh('Unduh RLE', 'hasil.rle', [dimensi, new Uint8Array(pasangan)]),
-    tombolUnduh('Unduh Huffman', 'hasil.huf', [dimensi, frek, padat])
-  );
   return o;
 }
