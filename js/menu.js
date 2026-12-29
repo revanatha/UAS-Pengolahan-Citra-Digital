@@ -4,7 +4,7 @@ const teori = ['Gray = 0,299R + 0,587G + 0,114B','Piksel 255 jika gray ≥ T, se
 'A + B, dibatasi 255','A − B, dibatasi 0','A × B / 255','A / (B + 1) × skala','Operasi bit A AND B','Operasi bit A OR B','Operasi bit A XOR B','Membalik semua bit citra A',
 'g = f + nilai','g = faktor × (f − 128) + 128','g = 255 − f','T = rata-rata blok tetangga − C','Melebarkan rentang gray min–max menjadi 0–255','Menyamakan distribusi A dengan B lewat CDF',
 'Setiap piksel digeser sejauh (x, y)','Rotasi terhadap titik pusat, inverse mapping','Ukuran dikali faktor, nearest neighbor','Cermin kiri-kanan','Cermin atas-bawah',
-'Low-pass: bobot Gaussian menghaluskan citra dan meredam noise','High-pass: kernel [0 −k 0; −k 1+4k −k; 0 −k 0] menajamkan tepi','Keduanya lossless pada citra grayscale. RLE menyimpan pasangan nilai dan jumlah pengulangan. Huffman memberi kode lebih pendek untuk nilai yang lebih sering muncul.'];
+'Low-pass: bobot Gaussian menghaluskan citra dan meredam noise','High-pass: kernel [0 −k 0; −k 1+4k −k; 0 −k 0] menajamkan tepi','Keduanya lossless pada citra berwarna (kanal R, G, B). RLE menyimpan pasangan nilai dan jumlah pengulangan. Huffman memberi kode lebih pendek untuk nilai yang lebih sering muncul.'];
 
 // Operasi tambahan untuk analisis histogram
 // Grayscale dan Normalisasi menampilkan citra keabuan; RGB dan tampilan awal tetap berwarna
